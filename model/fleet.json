@@ -1,0 +1,26 @@
+{
+  "_about": "Assumptions for the charging-curve model. Every number here is an assumption, not a measurement: edit and re-run the build. Curves are [state of charge %, kW the car accepts]; generic archetypes, not specific car models.",
+  "dc": {
+    "archetypes": {
+      "compact_400v": {"battery_kwh": 52, "curve": [[0, 85], [10, 100], [50, 75], [80, 35], [90, 18], [100, 5]]},
+      "mid_400v":     {"battery_kwh": 72, "curve": [[0, 140], [10, 165], [30, 150], [50, 105], [70, 70], [80, 50], [90, 25], [100, 7]]},
+      "hpc_800v":     {"battery_kwh": 80, "curve": [[0, 200], [10, 235], [40, 210], [60, 150], [80, 75], [90, 35], [100, 10]]},
+      "tesla_like":   {"battery_kwh": 75, "curve": [[0, 200], [10, 250], [20, 230], [40, 150], [60, 100], [80, 55], [90, 30], [100, 10]]}
+    },
+    "mix_default": {"compact_400v": 0.30, "mid_400v": 0.30, "hpc_800v": 0.15, "tesla_like": 0.25},
+    "mix_by_site_prefix": {"TSL": {"tesla_like": 0.85, "mid_400v": 0.10, "hpc_800v": 0.05}},
+    "start_soc": [10, 20, 30, 40],
+    "target_soc": [75, 80, 90]
+  },
+  "ac": {
+    "onboard_kw": {"7.4": 0.45, "11": 0.55},
+    "single_phase_max_kw": 7.4,
+    "battery_kwh": 60,
+    "start_soc": [30, 50, 70],
+    "target_soc": [90, 100]
+  },
+  "calibration": {
+    "_note": "Sanity check, not a fit: MOBI.E press figures imply roughly 22-25 kWh per session across the whole network (all chargers).",
+    "network_kwh_per_session": [22, 25]
+  }
+}

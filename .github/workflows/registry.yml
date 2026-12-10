@@ -1,0 +1,19 @@
+name: registry
+# Daily: full registry of stations, charge points, connectors and power (MOBI.E evChargingInfra).
+on:
+  schedule: [{cron: "17 2 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: data-writer, cancel-in-progress: false}
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: code}
+      - uses: actions/checkout@v4
+        with: {ref: data, path: store, fetch-depth: 1}
+      - run: python3 code/pipeline/registry.py
+        env: {DATA_DIR: store/data}
+      - run: bash code/pipeline/commit.sh "registry $(date -u +%F)"

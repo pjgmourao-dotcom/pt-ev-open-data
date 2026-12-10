@@ -1,0 +1,19 @@
+name: sample
+# Every 5 minutes: one status sample of every public charge point (MOBI.E evActualStatus).
+on:
+  schedule: [{cron: "*/5 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: data-writer, cancel-in-progress: false}
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: code}
+      - uses: actions/checkout@v4
+        with: {ref: data, path: store, fetch-depth: 1}
+      - run: python3 code/pipeline/sample.py
+        env: {DATA_DIR: store/data}
+      - run: bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)"

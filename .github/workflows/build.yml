@@ -1,0 +1,23 @@
+name: build
+# Daily: sessions, modelled kWh and operator revenue per site over the last 7 full days (Lisbon time).
+on:
+  schedule: [{cron: "23 5 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: data-writer, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: code}
+      - uses: actions/checkout@v4
+        with: {ref: data, path: store, fetch-depth: 1}
+      - name: build last 7 days
+        env: {DATA_DIR: store/data}
+        run: |
+          D=$(TZ=Europe/Lisbon date +%F)
+          python3 code/pipeline/build.py --days 7 --out store/data/marts/$D
+          rm -rf store/data/marts/latest && cp -r store/data/marts/$D store/data/marts/latest
+      - run: bash code/pipeline/commit.sh "build $(date -u +%F)"

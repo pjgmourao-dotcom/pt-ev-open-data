@@ -1,0 +1,18 @@
+name: health
+# Every 30 minutes: fail (GitHub then emails the repo owner) if no sample is newer than 20 minutes.
+on:
+  schedule: [{cron: "11,41 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: data, fetch-depth: 1}
+      - run: |
+          f=$(ls -1 data/samples/*/*.json.gz | sort | tail -1)
+          age=$(( $(date +%s) - $(git log -1 --format=%ct -- "$f") ))
+          echo "newest sample: $f, committed ${age}s ago"
+          [ "$age" -le 1200 ] || { echo "::error::no new sample for $((age/60)) min"; exit 1; }

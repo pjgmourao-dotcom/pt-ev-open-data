@@ -1,0 +1,52 @@
+# Portugal EV open data: utilisation, energy and revenue per charging site
+
+Estimated kWh and operator revenue per day at every public charging site in Portugal, built only from the
+public data that operators must publish under the EU AFIR regulation (Article 20), via the MOBI.E National
+Access Point.
+
+## Pipeline
+
+| Step | What | When | Where |
+|---|---|---|---|
+| 1 Sample | Live status of every charge point (~20,000) and the operator tariff | every 5 min | `data/samples/`, `data/tariffs/` |
+| 2 Registry | Sites, charge points, connector type, AC/DC, max power, operator | daily 02:17 UTC | `data/registry/` |
+| 3 Build | Sessions, modelled kWh and revenue per site, hourly profile (last 7 days) | daily 05:23 UTC | `data/marts/` |
+| 4 Health | Fails, so GitHub sends an email, if no sample for 20 min | every 30 min | Actions tab |
+
+Code lives on `main`; all data is on the `data` branch. Everything runs on free GitHub Actions (public repo).
+
+## Method
+
+1. **Sessions.** A session is a run of consecutive "charging" samples on one charge point. Duration is measured
+   to ±5 min. MOBI.E has no separate "occupied" state, so a car left plugged in after charging still counts.
+2. **Energy: charging-curve model** (`model/curves.py`). For each session it simulates, minute by minute, the
+   power a mix of vehicle archetypes accepts as their battery fills (`model/fleet.json`), capped by the
+   charger's power, and stops at the car's target charge. Tesla sites use a Tesla-heavy mix.
+3. **Revenue.** Operator (OPC) tariff from the same feed: €/kWh × kWh + €/min × minutes + flat fee. This is
+   the operator's gross price as published. It excludes the retailer (CEME) energy charge, the EGME fee and
+   the taxes the driver also pays.
+4. **Sites.** Charge points of the same operator within ~150 m form one site.
+
+## What is measured and what is modelled
+
+| Measured (public data) | Modelled (assumptions in `model/fleet.json`) |
+|---|---|
+| Sessions, duration, time of day, occupancy | kWh per session (vehicle mix, battery, charging curves, start/target charge) |
+| Charger power, operator, location, tariff | Revenue (tariff × modelled kWh) |
+
+Sanity check: MOBI.E press figures imply about 22–25 kWh per session across the whole network.
+
+## Run locally
+
+```bash
+python3 pipeline/registry.py      # writes data/registry/
+python3 pipeline/sample.py        # one sample into data/samples/
+python3 pipeline/build.py --days 7
+python3 model/curves.py           # prints kWh by session length for a few charger classes
+```
+Standard library only, Python 3.9+. `DATA_DIR` overrides the data folder.
+
+## Source
+
+MOBI.E AFIR National Access Point: `ev-nap.mobie.pt/integration/nap/evActualStatus` and `.../evChargingInfra`
+(DATEX II). Reuse terms of the source data: see the MOBI.E NAP.

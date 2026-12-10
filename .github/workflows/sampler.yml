@@ -20,7 +20,12 @@ jobs:
         run: |
           end=$(( $(date +%s) + 340 * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
-            python3 code/pipeline/sample.py || echo "::warning::sample failed"
+            for try in 1 2 3 4 5 6; do          # MOBI.E can publish late: retry while it is still the old file
+              out=$(python3 code/pipeline/sample.py 2>&1) || echo "::warning::sample failed"
+              echo "$(date -u +%T) $out"
+              echo "$out" | grep -q "already stored" || break
+              sleep 30
+            done
             bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)" || echo "::warning::commit failed"
             # MOBI.E publishes at :x0/:x5 (+~4 s); fetch 45 s after the next publication
             now=$(date +%s); sleep $(( ((now - 45) / 300 + 1) * 300 + 45 - now ))

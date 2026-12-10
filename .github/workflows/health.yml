@@ -1,9 +1,9 @@
 name: health
-# Every 30 minutes: fail (GitHub then emails the repo owner) if no sample is newer than 20 minutes.
+# Every 30 minutes: if no sample is newer than 20 minutes, restart the sampler and fail (GitHub emails the owner).
 on:
   schedule: [{cron: "11,41 * * * *"}]
   workflow_dispatch:
-permissions: {contents: read}
+permissions: {contents: read, actions: write}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -11,8 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: data, fetch-depth: 1}
-      - run: |
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
           f=$(ls -1 data/samples/*/*.json.gz | sort | tail -1)
           age=$(( $(date +%s) - $(git log -1 --format=%ct -- "$f") ))
           echo "newest sample: $f, committed ${age}s ago"
-          [ "$age" -le 1200 ] || { echo "::error::no new sample for $((age/60)) min"; exit 1; }
+          [ "$age" -le 1200 ] && exit 0
+          echo "::error::no new sample for $((age/60)) min; restarting the sampler"
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/sampler.yml/runs?status=in_progress" --jq .total_count)
+          [ "$n" = "0" ] && gh api -X POST repos/${{ github.repository }}/actions/workflows/sampler.yml/dispatches -f ref=main
+          exit 1

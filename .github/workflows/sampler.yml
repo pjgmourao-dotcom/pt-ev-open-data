@@ -1,0 +1,31 @@
+name: sampler
+# Main sampler: one long run samples every 5 minutes for ~5h40, then starts the next run itself.
+# Doesn't depend on GitHub's cron, which can start late and skip 5-minute slots. sample.yml (cron) is a backup;
+# both are safe together because a sample already stored is skipped. To stop: disable this workflow.
+on:
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: sampler-loop, cancel-in-progress: false}
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: code}
+      - uses: actions/checkout@v4
+        with: {ref: data, path: store, fetch-depth: 1}
+      - name: sample every 5 minutes for 340 min
+        env: {DATA_DIR: store/data}
+        run: |
+          end=$(( $(date +%s) + 340 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            python3 code/pipeline/sample.py || echo "::warning::sample failed"
+            bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)" || echo "::warning::commit failed"
+            # MOBI.E publishes at :x0/:x5 (+~4 s); fetch 45 s after the next publication
+            now=$(date +%s); sleep $(( ((now - 45) / 300 + 1) * 300 + 45 - now ))
+          done
+      - name: start the next run
+        if: ${{ !cancelled() }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/sampler.yml/dispatches -f ref=main

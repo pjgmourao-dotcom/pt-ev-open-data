@@ -1,10 +1,10 @@
 name: sample
-# Every 5 minutes: one status sample of every public charge point (MOBI.E evActualStatus).
+# Backup sampler on GitHub's cron (every 5 min, best effort). The main one is sampler.yml.
 on:
   schedule: [{cron: "*/5 * * * *"}]
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: data-writer, cancel-in-progress: false}
+concurrency: {group: sampler-cron, cancel-in-progress: true}
 jobs:
   sample:
     runs-on: ubuntu-latest

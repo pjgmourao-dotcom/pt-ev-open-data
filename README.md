@@ -8,11 +8,11 @@ Access Point.
 
 | Step | What | When | Where |
 |---|---|---|---|
-| 1 Sample | Live status of every charge point (~20,000) and the operator tariff | every 5 min | `data/samples/`, `data/tariffs/` |
+| 1 Sample | Live status of every charge point (~20,000) and the operator tariff | every 5 min (a self-restarting run, plus a cron backup) | `data/samples/`, `data/tariffs/` |
 | 2 Registry | Sites, charge points, connector type, AC/DC, max power, operator | daily 02:17 UTC | `data/registry/` |
 | 3 Build | Sessions, modelled kWh and revenue per site, hourly profile (last 7 days) | daily 05:23 UTC | `data/marts/` |
 | 4 Report | Yesterday in one page: sessions, energy, revenue, busiest hour, top sites, operators | daily 05:23 UTC | [`data/reports/latest.md`](https://github.com/pjgmourao-dotcom/pt-ev-open-data/blob/data/data/reports/latest.md) |
-| 5 Health | Fails, so GitHub sends an email, if no sample for 20 min | every 30 min | Actions tab |
+| 5 Health | If no sample for 20 min: restarts the sampler and fails, so GitHub emails the owner | every 30 min | Actions tab |
 
 Code lives on `main`; all data is on the `data` branch. Everything runs on free GitHub Actions (public repo).
 

@@ -1,5 +1,5 @@
 name: build
-# Daily: sessions, modelled kWh and operator revenue per site over the last 7 full days (Lisbon time).
+# Daily: report on yesterday (data/reports/latest.md) and marts for the last 7 full days (Lisbon time).
 on:
   schedule: [{cron: "23 5 * * *"}]
   workflow_dispatch:
@@ -20,4 +20,8 @@ jobs:
           D=$(TZ=Europe/Lisbon date +%F)
           python3 code/pipeline/build.py --days 7 --out store/data/marts/$D
           rm -rf store/data/marts/latest && cp -r store/data/marts/$D store/data/marts/latest
-      - run: bash code/pipeline/commit.sh "build $(date -u +%F)"
+      - name: daily report (yesterday)
+        env: {DATA_DIR: store/data}
+        run: python3 code/pipeline/report.py
+      - if: always()
+        run: bash code/pipeline/commit.sh "build $(date -u +%F)"

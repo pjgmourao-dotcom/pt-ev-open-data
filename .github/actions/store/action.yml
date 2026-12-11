@@ -4,6 +4,7 @@ description: >
   without one it falls back to this repo's data branch (transition only). Sets DATA_BRANCH for commit.sh.
 inputs:
   token: {description: "Token with contents read/write on <owner>/pt-ev-data (secret DATA_TOKEN)", default: ""}
+  catchup: {description: "Copy samples the public data branch got after the move (sampler only)", default: "false"}
 runs:
   using: composite
   steps:
@@ -13,6 +14,23 @@ runs:
     - if: inputs.token == ''
       uses: actions/checkout@v4
       with: {ref: data, path: store, fetch-depth: 1}
+    # Transition: until the public data branch is deleted, bring over what it received after the copy. Safe only
+    # while the private index is a prefix of the public one (index.json is append-only; samples use its positions).
+    - if: inputs.token != '' && inputs.catchup == 'true'
+      shell: bash
+      run: |
+        cd store
+        git fetch -q --depth 1 "https://github.com/${{ github.repository }}" data 2>/dev/null || { echo "no public data branch"; exit 0; }
+        git show FETCH_HEAD:data/index.json > /tmp/pub-index.json
+        rel=$(python3 -c "import json; a=json.load(open('data/index.json')); b=json.load(open('/tmp/pub-index.json')); print('behind' if b[:len(a)]==a else 'ahead' if a[:len(b)]==b else 'diverged')")
+        if [ "$rel" = behind ]; then
+          git checkout FETCH_HEAD -- data/index.json data/samples data/tariffs data/registry
+          echo "catch-up from public data branch: $(git status --short | wc -l) files"
+        elif [ "$rel" = ahead ]; then
+          echo "private store already ahead of the public data branch: nothing to copy"
+        else
+          echo "::warning::private and public index.json diverged; catch-up skipped"
+        fi
     - shell: bash
       run: |
         b=${{ inputs.token != '' && 'main' || 'data' }}

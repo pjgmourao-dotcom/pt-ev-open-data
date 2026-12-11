@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {path: code}
       - uses: ./code/.github/actions/store
-        with: {token: "${{ secrets.DATA_TOKEN }}"}
+        with: {token: "${{ secrets.DATA_TOKEN }}", catchup: "true"}
       - name: sample every 5 minutes for 340 min
         env: {DATA_DIR: store/data}
         run: |

@@ -38,6 +38,22 @@ Code lives on `main`; all data is on the `data` branch. Everything runs on free 
 
 Sanity check: MOBI.E press figures imply about 22–25 kWh per session across the whole network.
 
+## Known biases and how they are handled
+
+Polling every 5 minutes (the rate MOBI.E publishes at) and a public status feed bring known errors. We handle them
+openly rather than hide them; every count below is in each day's `summary.json` and report.
+
+| Issue | Effect | Handling |
+|---|---|---|
+| Partial feeds: MOBI.E occasionally publishes a snapshot missing a third or more of the points | Cars plugged in for hours look like new sessions | Sampler rejects a feed with < 95% of known points; analysis skips stored ones below 95% of the median |
+| Stuck status: a point reports *charging* for many hours | Inflates utilisation and sessions | DC runs > 4 h and AC runs > 24 h are excluded from sessions, energy and utilisation |
+| Back-to-back sessions: at busy fast sites the next car often plugs in within 5 minutes | Two sessions read as one long one; the energy model caps it at one car's charge | At sites busy ≥ 20% of the time, a DC session ≥ 80 min on a ≥ 100 kW point counts as `floor(minutes / 40)` sessions (estimate) |
+| Short sessions under 5 minutes | Missed entirely | Not corrected; a German study of 2- vs 4-minute polling found ~1.6% of sessions are this short |
+| Idle time after a full battery | Counted as plugged-in time | The energy model adds no kWh once the car reaches its target charge |
+
+The split rule's thresholds are estimates and are the main thing a validation against an operator's metered data
+would test.
+
 ## Run locally
 
 ```bash

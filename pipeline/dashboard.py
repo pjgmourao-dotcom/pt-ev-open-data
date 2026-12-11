@@ -68,7 +68,8 @@ def main():
     for s in sites:
         s["operator"] = short(s["operator"]); s["city"] = town(s["city"])
     cols = ["site", "operator", "city", "lat", "lon", "points", "dc_points", "max_kw", "sessions_per_day", "avg_minutes",
-            "kwh_per_session", "kwh_per_day", "eur_per_day", "utilisation_pct", "tariff_eur_kwh"]
+            "kwh_per_session", "kwh_per_day", "eur_per_day", "utilisation_pct", "tariff_eur_kwh", "sessions_split_added",
+            "stuck_runs_excluded"]
     write(os.path.join(out, "sites.csv"), sites[:300], cols)
 
     ops = collections.defaultdict(lambda: {"points": 0, "dc_points": 0, "sessions_per_day": 0.0, "kwh_per_day": 0.0, "eur_per_day": 0.0})
@@ -102,10 +103,12 @@ def main():
         "sessions_per_day": round(sess), "avg_minutes": summ["avg_minutes"], "kwh_per_session": summ["kwh_per_session"],
         "mwh_per_day": round(summ["kwh_per_day"] / 1000, 1), "eur_per_day": summ["eur_per_day"],
         "sites_with_sessions": len(sites), "calibration_low": summ["calibration_target_kwh_per_session"][0],
-        "calibration_high": summ["calibration_target_kwh_per_session"][1]}],
+        "calibration_high": summ["calibration_target_kwh_per_session"][1],
+        **{k: v for k, v in summ.get("quality", {}).items()}}],
         ["window_start", "window_end", "samples", "coverage_pct", "last_sample", "points", "dc_points", "ac_points",
          "sessions_per_day", "avg_minutes", "kwh_per_session", "mwh_per_day", "eur_per_day", "sites_with_sessions",
-         "calibration_low", "calibration_high"])
+         "calibration_low", "calibration_high", "partial_samples_skipped", "stuck_runs_excluded_dc", "stuck_runs_excluded_ac",
+         "long_sessions_split", "sessions_added_by_split", "kwh_added_by_split_per_day"])
     print(open(os.path.join(out, "summary.csv")).read())
 
 

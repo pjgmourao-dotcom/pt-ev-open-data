@@ -121,7 +121,8 @@ def main():
          "sessions": round(sum(float(s["sessions_per_day"]) for s in sites)), "avg_minutes": summ["avg_minutes"],
          "kwh_per_session": summ["kwh_per_session"], "mwh": round(summ["kwh_per_day"] / 1000, 1),
          "eur": summ["eur_per_day"], "charging_pct": mix_pct.get("charging"), "out_of_order_pct": mix_pct.get("out_of_order"),
-         "unknown_pct": mix_pct.get("unknown"), "peak_hour": peak_h, "peak_points": peak_pts, "status_mix_pct": mix_pct}
+         "unknown_pct": mix_pct.get("unknown"), "peak_hour": peak_h, "peak_points": peak_pts, "status_mix_pct": mix_pct,
+         "quality": summ.get("quality", {})}
     rep = os.path.join(D, "reports"); os.makedirs(rep, exist_ok=True)
     prev_p = os.path.join(rep, (day - dt.timedelta(days=1)).isoformat() + ".json")
     p = json.load(open(prev_p)) if os.path.exists(prev_p) else {}
@@ -160,6 +161,7 @@ def main():
         L.append(f"| {name} | {num(op_pts[name])} | {num(o['sessions'])} | {100*o['sessions']/all_sess:.0f}% | "
                  f"{o['sessions']/max(1, op_pts[name]):.2f} | {num(o['kwh']/1000, 1)} | {num(o['eur'])} |")
     lo, hi = summ["calibration_target_kwh_per_session"]
+    q = summ.get("quality", {})
     L += ["", "## How to read this", "",
           "- **Measured:** status of every public charge point in MOBI.E's AFIR open-data feed, sampled every 5 minutes. "
           "A session is a run of consecutive *charging* samples on one point, so times are ±5 min and very short sessions can be missed.",
@@ -168,6 +170,12 @@ def main():
           f"Calibration target: {lo}–{hi} kWh per session network-wide (MOBI.E public figures).",
           "- **Revenue:** the operator's (OPC) published tariff × modelled energy and time. Excludes the retailer (CEME) charge, "
           "network fees and VAT the driver also pays.",
+          "- **Data quality:** partial feeds are skipped; a status stuck on *charging* (DC over 4 h, AC over 24 h) is excluded; "
+          "at busy fast sites a DC session over 80 min is counted as back-to-back sessions of ~40 min, since a car leaving and "
+          "the next plugging in within 5 minutes looks like one session. "
+          f"Today: {q.get('partial_samples_skipped', 0)} partial samples skipped, "
+          f"{q.get('stuck_runs_excluded_dc', 0) + q.get('stuck_runs_excluded_ac', 0)} stuck statuses excluded, "
+          f"{q.get('long_sessions_split', 0)} long sessions split (+{q.get('sessions_added_by_split', 0)} sessions).",
           "- A session that runs past midnight is counted on the day it starts (energy up to midnight). Sessions already under way at midnight "
           "or after a gap in the data are left out of the averages.",
           "", "Source: MOBI.E AFIR open data (ev-nap.mobie.pt). Method and code: [github.com/pjgmourao-dotcom/pt-ev-open-data](https://github.com/pjgmourao-dotcom/pt-ev-open-data)."]

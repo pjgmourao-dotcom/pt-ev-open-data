@@ -60,6 +60,9 @@ def main(xml):
             key = sid + "|" + pid
             status[key] = CODE.get(st.strip().lower(), "U")
             rates[key] = [[a, float(b)] for a, b in RATE.findall(rest)]
+    # MOBI.E sometimes publishes a partial feed (seen: 6k-15k of ~20k points). Storing it would split sessions.
+    if index and len(status) < 0.95 * len(index):
+        print("partial feed", pub, len(status), "of", len(index), "points: not stored", flush=True); return
     for key in sorted(status):
         if key not in pos:
             pos[key] = len(index); index.append(key)

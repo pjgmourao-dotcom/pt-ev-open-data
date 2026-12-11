@@ -45,6 +45,14 @@ def load_samples(t0, t1):
             if t0 <= ts < t1:
                 out.append((ts, s["c"]))
         d += dt.timedelta(days=1)
+    # drop partial feeds (far fewer points than usual): they would split sessions and dent the status mix
+    if out:
+        present = [len(c) - c.count(" ") for _, c in out]
+        ref = statistics.median(present)
+        keep = [x for x, n in zip(out, present) if n >= 0.95 * ref]
+        if len(keep) < len(out):
+            print(f"skipped {len(out) - len(keep)} partial samples", file=sys.stderr)
+        out = keep
     return sorted(out)
 
 

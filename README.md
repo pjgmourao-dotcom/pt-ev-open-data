@@ -12,6 +12,7 @@ Access Point.
 | 2 Registry | Sites, charge points, connector type, AC/DC, max power, operator | daily, after 02:00 UTC | `data/registry/` |
 | 3 Build | Sessions, modelled kWh and revenue per site, hourly profile (last 7 days) | daily, after 05:00 Lisbon | `data/marts/` |
 | 4 Report | Yesterday in one page: sessions, energy, revenue, busiest hour, top sites, operators | daily, after 05:00 Lisbon | [`data/reports/latest.md`](https://github.com/pjgmourao-dotcom/pt-ev-open-data/blob/data/data/reports/latest.md) |
+| 4b Dashboard extract | Small CSVs (5-min status, hourly profile, top sites, operators, daily history) for the dashboard | daily, after 05:00 Lisbon | `data/dashboard/` |
 | 5 Health | If no sample for 20 min: restarts the sampler and fails, so GitHub emails the owner | every 30 min | Actions tab |
 
 Code lives on `main`; all data is on the `data` branch. Everything runs on free GitHub Actions (public repo).

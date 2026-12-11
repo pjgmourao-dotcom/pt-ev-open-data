@@ -21,10 +21,10 @@ jobs:
         run: |
           end=$(( $(date +%s) + 340 * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
-            for try in 1 2 3 4 5 6; do          # MOBI.E can publish late: retry while it is still the old file
+            for try in 1 2 3 4 5 6; do          # MOBI.E can publish late or partial: retry
               out=$(python3 code/pipeline/sample.py 2>&1) || echo "::warning::sample failed"
               echo "$(date -u +%T) $out"
-              echo "$out" | grep -q "already stored" || break
+              echo "$out" | grep -q "already stored\|partial feed" || break
               sleep 30
             done
             bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)" || echo "::warning::commit failed"
@@ -37,6 +37,7 @@ jobs:
               python3 code/pipeline/build.py --days 7 --out "store/data/marts/$T" \
                 && rm -rf store/data/marts/latest && cp -r "store/data/marts/$T" store/data/marts/latest || echo "::warning::build failed"
               python3 code/pipeline/report.py || echo "::warning::report failed"
+              python3 code/pipeline/dashboard.py || echo "::warning::dashboard export failed"
               touch "/tmp/tried-$Y"   # one attempt per run per day
               bash code/pipeline/commit.sh "build + report $Y" || echo "::warning::commit failed"
             fi

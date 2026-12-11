@@ -1,0 +1,19 @@
+pt-ev-open-data
+Copyright (C) 2026 Paulo Mourão
+
+CODE AND METHOD (this repository)
+  Licensed under the GNU Affero General Public License v3.0 only (see LICENSE).
+  If you run a modified version as a network service, you must offer its source to its users.
+  Other licensing terms (e.g. commercial use without the AGPL obligations): contact the author on GitHub.
+
+SOURCE DATA
+  MOBI.E, Portugal's AFIR National Access Point (ev-nap.mobie.pt), DATEX II feeds evActualStatus and
+  evChargingInfra. Reused under the terms MOBI.E publishes for that data. Any use must credit:
+  "Fonte: MOBI.E, dados AFIR".
+
+DATA PRODUCED BY THIS PIPELINE
+  The sample history, registry snapshots, sessions and the modelled energy and revenue per site are NOT in this
+  repository and NOT covered by LICENSE. All rights reserved.
+  Figures and charts the author publishes (reports, posts) may be shared under CC BY-NC 4.0
+  (https://creativecommons.org/licenses/by-nc/4.0/), crediting
+  "Paulo Mourão / pt-ev-open-data, a partir de dados MOBI.E".

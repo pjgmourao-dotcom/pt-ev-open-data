@@ -1,0 +1,20 @@
+name: store
+description: >
+  Check out the data store into ./store. With a token, the store is the private repo <owner>/pt-ev-data (main);
+  without one it falls back to this repo's data branch (transition only). Sets DATA_BRANCH for commit.sh.
+inputs:
+  token: {description: "Token with contents read/write on <owner>/pt-ev-data (secret DATA_TOKEN)", default: ""}
+runs:
+  using: composite
+  steps:
+    - if: inputs.token != ''
+      uses: actions/checkout@v4
+      with: {repository: "${{ github.repository_owner }}/pt-ev-data", token: "${{ inputs.token }}", path: store, fetch-depth: 1}
+    - if: inputs.token == ''
+      uses: actions/checkout@v4
+      with: {ref: data, path: store, fetch-depth: 1}
+    - shell: bash
+      run: |
+        b=${{ inputs.token != '' && 'main' || 'data' }}
+        echo "DATA_BRANCH=$b" >> "$GITHUB_ENV"
+        echo "data store: ${{ inputs.token != '' && 'private repo pt-ev-data' || 'public data branch (fallback)' }}"

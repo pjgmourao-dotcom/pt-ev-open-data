@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {path: code}
-      - uses: actions/checkout@v4
-        with: {ref: data, path: store, fetch-depth: 1}
+      - uses: ./code/.github/actions/store
+        with: {token: "${{ secrets.DATA_TOKEN }}"}
       - name: sample every 5 minutes for 340 min
         env: {DATA_DIR: store/data}
         run: |
@@ -34,10 +34,10 @@ jobs:
             fi
             T=$(TZ=Europe/Lisbon date +%F); Y=$(TZ=Europe/Lisbon date -d yesterday +%F)
             if [ "$(TZ=Europe/Lisbon date +%-H)" -ge 5 ] && [ ! -f "store/data/reports/$Y.md" ] && [ ! -f "/tmp/tried-$Y" ]; then
-              python3 code/pipeline/build.py --days 7 --out "store/data/marts/$T" \
+              python3 code/pipeline/build.py --days 7 --out "store/data/marts/$T" >/dev/null \
                 && rm -rf store/data/marts/latest && cp -r "store/data/marts/$T" store/data/marts/latest || echo "::warning::build failed"
-              python3 code/pipeline/report.py || echo "::warning::report failed"
-              python3 code/pipeline/dashboard.py || echo "::warning::dashboard export failed"
+              python3 code/pipeline/report.py >/dev/null || echo "::warning::report failed"
+              python3 code/pipeline/dashboard.py >/dev/null || echo "::warning::dashboard export failed"
               touch "/tmp/tried-$Y"   # one attempt per run per day
               bash code/pipeline/commit.sh "build + report $Y" || echo "::warning::commit failed"
             fi

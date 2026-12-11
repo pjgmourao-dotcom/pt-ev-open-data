@@ -11,11 +11,14 @@ Access Point.
 | 1 Sample | Live status of every charge point (~20,000) and the operator tariff | every 5 min (a self-restarting run, plus a cron backup) | `data/samples/`, `data/tariffs/` |
 | 2 Registry | Sites, charge points, connector type, AC/DC, max power, operator | daily, after 02:00 UTC | `data/registry/` |
 | 3 Build | Sessions, modelled kWh and revenue per site, hourly profile (last 7 days) | daily, after 05:00 Lisbon | `data/marts/` |
-| 4 Report | Yesterday in one page: sessions, energy, revenue, busiest hour, top sites, operators | daily, after 05:00 Lisbon | [`data/reports/latest.md`](https://github.com/pjgmourao-dotcom/pt-ev-open-data/blob/data/data/reports/latest.md) |
+| 4 Report | Yesterday in one page: sessions, energy, revenue, busiest hour, top sites, operators | daily, after 05:00 Lisbon | `data/reports/` |
 | 4b Dashboard extract | Small CSVs (5-min status, hourly profile, top sites, operators, daily history) for the dashboard | daily, after 05:00 Lisbon | `data/dashboard/` |
 | 5 Health | If no sample for 20 min: restarts the sampler and fails, so GitHub emails the owner | every 30 min | Actions tab |
 
-Code lives on `main`; all data is on the `data` branch. Everything runs on free GitHub Actions (public repo).
+This repository holds the code and the method, which are open. The data the pipeline produces (sample history,
+registry snapshots, sessions, modelled energy and revenue per site) is written to a separate private store and is
+not published here. Run the pipeline yourself to build your own copy: the source data is public. The pipeline runs
+on GitHub Actions; workflow logs show only network-wide counts.
 
 ## Method
 
@@ -67,4 +70,14 @@ Standard library only, Python 3.9+. `DATA_DIR` overrides the data folder.
 ## Source
 
 MOBI.E AFIR National Access Point: `ev-nap.mobie.pt/integration/nap/evActualStatus` and `.../evChargingInfra`
-(DATEX II). Reuse terms of the source data: see the MOBI.E NAP.
+(DATEX II). Reuse terms of the source data: see the MOBI.E NAP. Credit: "Fonte: MOBI.E, dados AFIR".
+
+## Licence
+
+- **Code and method:** [GNU AGPL v3.0](LICENSE). Anyone may use, study and change it; if you run a modified
+  version as a network service, you must offer its source to its users.
+- **Data produced by the pipeline:** not in this repository; all rights reserved.
+- **Figures and charts the author publishes:** CC BY-NC 4.0, crediting "Paulo Mourão / pt-ev-open-data, a partir
+  de dados MOBI.E".
+
+See [NOTICE](NOTICE). For other licensing terms, contact the author on GitHub.

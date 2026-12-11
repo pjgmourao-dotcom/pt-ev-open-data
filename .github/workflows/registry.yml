@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {path: code}
-      - uses: actions/checkout@v4
-        with: {ref: data, path: store, fetch-depth: 1}
+      - uses: ./code/.github/actions/store
+        with: {token: "${{ secrets.DATA_TOKEN }}"}
       - run: python3 code/pipeline/registry.py
         env: {DATA_DIR: store/data}
       - run: bash code/pipeline/commit.sh "registry $(date -u +%F)"

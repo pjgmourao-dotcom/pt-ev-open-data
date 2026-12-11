@@ -12,16 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {path: code}
-      - uses: actions/checkout@v4
-        with: {ref: data, path: store, fetch-depth: 1}
+      - uses: ./code/.github/actions/store
+        with: {token: "${{ secrets.DATA_TOKEN }}"}
       - name: build last 7 days
         env: {DATA_DIR: store/data}
         run: |
           D=$(TZ=Europe/Lisbon date +%F)
-          python3 code/pipeline/build.py --days 7 --out store/data/marts/$D
+          python3 code/pipeline/build.py --days 7 --out store/data/marts/$D >/dev/null
           rm -rf store/data/marts/latest && cp -r store/data/marts/$D store/data/marts/latest
       - name: daily report (yesterday)
         env: {DATA_DIR: store/data}
-        run: python3 code/pipeline/report.py
+        run: python3 code/pipeline/report.py >/dev/null
       - if: always()
         run: bash code/pipeline/commit.sh "build $(date -u +%F)"

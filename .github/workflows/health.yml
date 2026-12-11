@@ -10,11 +10,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with: {ref: data, fetch-depth: 1}
+        with: {path: code}
+      - uses: ./code/.github/actions/store
+        with: {token: "${{ secrets.DATA_TOKEN }}"}
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          f=$(ls -1 data/samples/*/*.json.gz | sort | tail -1)
-          age=$(( $(date +%s) - $(git log -1 --format=%ct -- "$f") ))
+          f=$(ls -1 store/data/samples/*/*.json.gz | sort | tail -1)
+          age=$(( $(date +%s) - $(git -C store log -1 --format=%ct -- "${f#store/}") ))
           echo "newest sample: $f, committed ${age}s ago"
           [ "$age" -le 1200 ] && exit 0
           echo "::error::no new sample for $((age/60)) min; restarting the sampler"

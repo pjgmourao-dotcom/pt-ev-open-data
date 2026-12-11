@@ -20,5 +20,13 @@
   "charging": 9.3,
   "blocked": 0.1,
   "planned": 0.1
+ },
+ "quality": {
+  "stuck_runs_excluded_dc": 0,
+  "stuck_runs_excluded_ac": 0,
+  "long_sessions_split": 0,
+  "sessions_added_by_split": 0,
+  "kwh_added_by_split_per_day": 0,
+  "partial_samples_skipped": 0
  }
 }

@@ -8,7 +8,7 @@
  "points": 19972,
  "sites": 1985,
  "sessions_complete": 692,
- "sessions_censored": 4279,
+ "sessions_censored": 4278,
  "kwh_per_day": 164631,
  "eur_per_day": 79807,
  "kwh_per_session": 18.6,
@@ -16,5 +16,13 @@
  "calibration_target_kwh_per_session": [
   22,
   25
- ]
+ ],
+ "quality": {
+  "stuck_runs_excluded_dc": 0,
+  "stuck_runs_excluded_ac": 0,
+  "long_sessions_split": 0,
+  "sessions_added_by_split": 0,
+  "kwh_added_by_split_per_day": 0,
+  "partial_samples_skipped": 0
+ }
 }

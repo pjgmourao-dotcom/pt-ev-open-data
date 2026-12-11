@@ -55,6 +55,7 @@ Not enough of the day was sampled for reliable daily totals; the status mix belo
 - **Plugged-in time, not charging time:** the feed has no separate *occupied* state, so a car left plugged in after it finished still counts.
 - **Modelled:** energy comes from a charging-curve model (charger power vs what typical cars accept as they fill up). Calibration target: 22–25 kWh per session network-wide (MOBI.E public figures).
 - **Revenue:** the operator's (OPC) published tariff × modelled energy and time. Excludes the retailer (CEME) charge, network fees and VAT the driver also pays.
+- **Data quality:** partial feeds are skipped; a status stuck on *charging* (DC over 4 h, AC over 24 h) is excluded; at busy fast sites a DC session over 80 min is counted as back-to-back sessions of ~40 min, since a car leaving and the next plugging in within 5 minutes looks like one session. Today: 0 partial samples skipped, 0 stuck statuses excluded, 0 long sessions split (+0 sessions).
 - A session that runs past midnight is counted on the day it starts (energy up to midnight). Sessions already under way at midnight or after a gap in the data are left out of the averages.
 
 Source: MOBI.E AFIR open data (ev-nap.mobie.pt). Method and code: [github.com/pjgmourao-dotcom/pt-ev-open-data](https://github.com/pjgmourao-dotcom/pt-ev-open-data).

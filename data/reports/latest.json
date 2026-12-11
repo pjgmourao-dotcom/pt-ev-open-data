@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-10",
+ "coverage_pct": 3.5,
+ "samples": 10,
+ "points": 19972,
+ "sessions": 8863,
+ "avg_minutes": 19.9,
+ "kwh_per_session": 18.6,
+ "mwh": 164.6,
+ "eur": 79807,
+ "charging_pct": 9.3,
+ "out_of_order_pct": 6.1,
+ "unknown_pct": 7.1,
+ "peak_hour": 22,
+ "peak_points": 2369,
+ "status_mix_pct": {
+  "available": 77.3,
+  "out_of_order": 6.1,
+  "unknown": 7.1,
+  "charging": 9.3,
+  "blocked": 0.1,
+  "planned": 0.1
+ }
+}

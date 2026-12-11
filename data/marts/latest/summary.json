@@ -1,0 +1,20 @@
+{
+ "window_lisbon": [
+  "2026-12-10T22:07+00:00",
+  "2026-12-11T00:00+00:00"
+ ],
+ "samples": 10,
+ "coverage_pct": 44.5,
+ "points": 19972,
+ "sites": 1985,
+ "sessions_complete": 692,
+ "sessions_censored": 4279,
+ "kwh_per_day": 164631,
+ "eur_per_day": 79807,
+ "kwh_per_session": 18.6,
+ "avg_minutes": 19.9,
+ "calibration_target_kwh_per_session": [
+  22,
+  25
+ ]
+}

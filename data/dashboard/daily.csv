@@ -1,0 +1,3 @@
+date,coverage_pct,samples,sessions,avg_minutes,kwh_per_session,mwh,eur,charging_pct,out_of_order_pct,unknown_pct,peak_hour,peak_points
+2026-12-10,3.5,10,8863,19.9,18.6,164.6,79807,9.3,6.1,7.1,22,2369
+2026-12-11,95.8,276,46400,65.8,27.2,1261.6,598369,13.5,6.2,7.2,13,3937

@@ -1,0 +1,2 @@
+window_start,window_end,samples,coverage_pct,last_sample,points,dc_points,ac_points,sessions_per_day,avg_minutes,kwh_per_session,mwh_per_day,eur_per_day,sites_with_sessions,calibration_low,calibration_high,partial_samples_skipped,stuck_runs_excluded_dc,stuck_runs_excluded_ac,long_sessions_split,sessions_added_by_split,kwh_added_by_split_per_day
+2026-12-10T22:07+00:00,2026-12-12T05:05+00:00,344,92.6,2026-12-12T05:00+00:00,19972,8577,11395,38972,70.4,27.5,1070.8,512047,4644,22,25,3,195,0,802,1089,33404

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif">
+<rect width="720" height="320" rx="12" fill="#0E0E0E"/>
+<text x="48" y="26" fill="#F6F3EE" font-size="15" font-weight="600">Share of charge points charging, by hour (Lisbon)</text>
+<line x1="48" y1="40" x2="64" y2="40" stroke="#3DFF9A" stroke-width="2"/><text x="70" y="44" fill="#A3A19B" font-size="12">DC (fast)</text><line x1="148" y1="40" x2="164" y2="40" stroke="#A3A19B" stroke-width="2" stroke-dasharray="5 3"/><text x="170" y="44" fill="#A3A19B" font-size="12">AC</text>
+<line x1="48" y1="284.0" x2="650" y2="284.0" stroke="#2A2A28" stroke-width="1"/><text x="40" y="288.0" fill="#5A5A57" font-size="11" text-anchor="end">0%</text>
+<line x1="48" y1="238.4" x2="650" y2="238.4" stroke="#2A2A28" stroke-width="1"/><text x="40" y="242.4" fill="#5A5A57" font-size="11" text-anchor="end">5%</text>
+<line x1="48" y1="192.8" x2="650" y2="192.8" stroke="#2A2A28" stroke-width="1"/><text x="40" y="196.8" fill="#5A5A57" font-size="11" text-anchor="end">10%</text>
+<line x1="48" y1="147.2" x2="650" y2="147.2" stroke="#2A2A28" stroke-width="1"/><text x="40" y="151.2" fill="#5A5A57" font-size="11" text-anchor="end">15%</text>
+<line x1="48" y1="101.6" x2="650" y2="101.6" stroke="#2A2A28" stroke-width="1"/><text x="40" y="105.6" fill="#5A5A57" font-size="11" text-anchor="end">20%</text>
+<line x1="48" y1="56.0" x2="650" y2="56.0" stroke="#2A2A28" stroke-width="1"/><text x="40" y="60.0" fill="#5A5A57" font-size="11" text-anchor="end">25%</text>
+<text x="48.0" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">00h</text>
+<text x="126.5" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">03h</text>
+<text x="205.0" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">06h</text>
+<text x="283.6" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">09h</text>
+<text x="362.1" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">12h</text>
+<text x="440.6" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">15h</text>
+<text x="519.1" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">18h</text>
+<text x="597.7" y="306" fill="#5A5A57" font-size="11" text-anchor="middle">21h</text>
+<polyline fill="none" stroke="#3DFF9A" stroke-width="2" stroke-linejoin="round" points="48.0,233.4 74.2,243.8 100.3,252.0 126.5,262.9 152.7,265.3 178.9,259.7 205.0,249.7 231.2,234.3 257.4,202.2 283.6,148.3 309.7,131.2 335.9,127.8 362.1,121.9 388.3,115.9 414.4,123.8 440.6,121.0 466.8,120.9 493.0,127.3 519.1,126.6 545.3,133.4 571.5,148.2 597.7,160.9 623.8,178.2 650.0,209.3"/>
+<circle cx="388.3" cy="115.9" r="4" fill="#3DFF9A" stroke="#0E0E0E" stroke-width="2"/><text x="388.3" y="105.9" fill="#F6F3EE" font-size="11" text-anchor="middle">18.4% at 13h</text>
+<text x="658.0" y="213.3" fill="#A3A19B" font-size="12">DC</text>
+<polyline fill="none" stroke="#A3A19B" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3" points="48.0,185.3 74.2,183.6 100.3,184.1 126.5,187.0 152.7,191.1 178.9,193.6 205.0,197.1 231.2,198.8 257.4,179.8 283.6,132.3 309.7,103.4 335.9,92.4 362.1,94.2 388.3,95.4 414.4,103.3 440.6,111.3 466.8,122.8 493.0,139.4 519.1,147.6 545.3,146.1 571.5,138.8 597.7,138.9 623.8,153.6 650.0,171.1"/>
+<circle cx="335.9" cy="92.4" r="4" fill="#A3A19B" stroke="#0E0E0E" stroke-width="2"/><text x="335.9" y="82.4" fill="#F6F3EE" font-size="11" text-anchor="middle">21.0% at 11h</text>
+<text x="658.0" y="175.1" fill="#A3A19B" font-size="12">AC</text>
+</svg>

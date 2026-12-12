@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-11",
+ "coverage_pct": 95.8,
+ "samples": 276,
+ "points": 19972,
+ "sessions": 46400,
+ "avg_minutes": 65.8,
+ "kwh_per_session": 27.2,
+ "mwh": 1261.6,
+ "eur": 598369,
+ "charging_pct": 13.5,
+ "out_of_order_pct": 6.2,
+ "unknown_pct": 7.2,
+ "peak_hour": 13,
+ "peak_points": 3937,
+ "status_mix_pct": {
+  "available": 72.9,
+  "out_of_order": 6.2,
+  "unknown": 7.2,
+  "charging": 13.5,
+  "blocked": 0.2,
+  "planned": 0.1
+ },
+ "quality": {
+  "stuck_runs_excluded_dc": 149,
+  "stuck_runs_excluded_ac": 0,
+  "long_sessions_split": 774,
+  "sessions_added_by_split": 1052,
+  "kwh_added_by_split_per_day": 41440,
+  "partial_samples_skipped": 3
+ }
+}

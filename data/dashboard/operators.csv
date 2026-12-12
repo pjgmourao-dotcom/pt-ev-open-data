@@ -1,0 +1,114 @@
+operator,points,dc_points,sessions_per_day,kwh_per_day,eur_per_day,sessions_per_point
+Galp,3288,1452,6482.5,157591,90956,1.972
+Powerdot,2222,1193,5458.2,165667,76049,2.456
+EDP,3529,1065,4674.1,122406,55102,1.324
+Continente,938,582,3620.4,109989,41365,3.86
+Atlante,1186,676,3094.2,83563,43155,2.609
+Tesla,192,192,1786.2,70361,45472,9.303
+Iberdrola · BP Pulse,769,759,1639.7,53798,25117,2.132
+WOWPLUG,1593,21,1530.4,29406,9376,0.961
+Prio.E Mobility Solutions,294,225,1157.5,35124,10596,3.937
+CNT,301,163,1062.9,30724,11715,3.531
+IONITY,112,112,852.0,28943,15311,7.607
+Repsol,592,395,766.1,18545,5892,1.294
+Mota-Engil Renewing,382,226,758.3,19884,11118,1.985
+Galpgeste,298,228,745.1,18037,10873,2.5
+Helexia II Energy Services,457,245,617.2,17688,12117,1.351
+Telpark,441,64,562.1,11453,6487,1.275
+"Iberdrola Clientes Portugal, Unipessoal",392,42,429.7,6224,2234,1.096
+Moeve,77,77,379.9,12576,5548,4.933
+Galp · Mobiletric,212,114,363.6,7384,4158,1.715
+Galp Power,228,10,271.4,3045,847,1.19
+Atlante Infra Portugal,193,124,262.1,7358,3710,1.358
+Via Verde Transição Energética,29,25,216.3,6666,3821,7.458
+"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M.",200,36,203.9,3509,2461,1.02
+Enable Mobility Solutions,61,56,202.3,6864,4273,3.317
+EVIO - Electrical Mobility,31,22,182.2,6171,1142,5.877
+Ecoinside - Soluções em Ecoeficiência e Sustentabilidade,151,28,130.3,3117,1231,0.863
+Capwatt Services,74,0,127.9,2275,709,1.729
+"DTE, Instalacoes Especiais",205,102,115.7,3341,1577,0.564
+"HEXAGONAL OCEAN, LDA",72,0,95.4,1719,952,1.325
+"EMACOM - Telecomunicações da Madeira, Unipessoal",45,14,93.8,2458,273,2.085
+e-Plug,62,4,69.0,873,272,1.113
+REMO,38,38,65.9,2230,1256,1.734
+FactorENERGIA,76,8,52.0,791,267,0.684
+SEGMA - Serviços de Engenharia Gestão e Manutenção,109,2,47.4,817,281,0.434
+ACCIONA,29,14,46.5,1333,450,1.604
+KLC,112,4,45.8,937,157,0.409
+MOON,48,27,43.4,1359,410,0.905
+Zunder Portugal,25,24,41.9,1399,671,1.674
+Iberdrola · bp pulse,41,41,39.5,1334,635,0.964
+Generation Journey,41,0,38.0,582,95,0.927
+"Loulé Concelho Global, EM",60,8,35.7,773,210,0.595
+Brightcity,4,2,34.1,697,102,8.527
+Veimonte,35,10,30.2,805,155,0.864
+Circuitos Energy Solutions,19,4,28.7,605,152,1.51
+EVAZ Energy,9,4,27.1,637,199,3.016
+VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL,14,4,26.4,611,149,1.883
+"EVCE POWER, LDA. / MOBISMART",93,14,26.4,419,208,0.284
+"EVpower, Charging Solutions",46,14,24.0,538,151,0.522
+Original Sunenergy,16,12,19.4,614,188,1.212
+PETROTERMICA ENERGIA,4,4,19.4,617,173,4.845
+CEVE,10,6,17.8,503,143,1.783
+"GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA",16,0,17.8,269,16,1.114
+Mobiletric,10,4,16.3,385,222,1.628
+CME,23,1,16.3,246,102,0.708
+SodiBraga - Supermercados,6,4,15.5,501,67,2.583
+"Superguimarães - Supermercados,lda",6,4,14.7,495,250,2.455
+Gold Energy,16,0,14.0,191,56,0.873
+EZ - CHARG3,15,0,13.2,326,36,0.879
+Cascais Proxima,12,0,13.2,285,5,1.098
+"Superfafe- supermercados,lda",6,4,12.4,349,133,2.067
+Neureifen - Electric Mobility,8,0,12.4,122,33,1.551
+uCharge,35,8,10.9,205,38,0.311
+"Image4all - Eficiência Energética, Comunicação e Imagem",9,0,10.9,211,59,1.207
+Intervilapraia,3,2,10.1,243,41,3.36
+"PROPEL - PRODUTOS DE PETRÓLEO, LDA",6,4,9.3,219,46,1.552
+"High Green Power, Unipessoal",16,0,8.5,69,25,0.534
+iHome,10,7,7.8,239,139,0.776
+Segma,17,0,7.8,110,37,0.457
+GASFOMENTO - Sistemas e Instalações de Gás,16,0,7.8,179,116,0.484
+MOBI A - Mobilidade e Ambiente,10,0,7.0,86,25,0.698
+"Blk Mobility, LDA",17,6,6.2,121,39,0.365
+Cascais Próxima,4,0,5.4,108,2,1.357
+Superareosa Supermercados,3,2,5.4,118,23,1.81
+"Green Evolut, LDA",10,0,5.4,64,21,0.543
+LUSIADAENERGIA,26,2,4.7,51,57,0.18
+Loulé Concelho Global,10,0,4.7,84,38,0.466
+Circuitos de Inovação,3,1,4.7,87,25,1.553
+Ezu Energia,4,2,4.7,162,58,1.163
+Alfa Energia,25,2,4.7,63,52,0.186
+ECOINSIDE,4,2,3.9,145,122,0.97
+MOBIE,11,2,3.9,41,0,0.353
+Parinox Energia,8,4,3.9,85,17,0.485
+Distrifrio Supermercados,2,0,3.1,45,0,1.55
+"KPM Serviços de Engenheria, Unip",3,2,3.1,119,42,1.033
+"Parques Tejo, E.M.",2,0,3.1,56,10,1.55
+Município de Santa Cruz,3,0,2.3,49,0,0.777
+Bluecharge,10,0,2.3,42,15,0.233
+Cargga Inteligente,12,0,2.3,39,14,0.194
+ConectaMais,6,0,2.3,26,10,0.388
+"Emobtec - Tec. Mobilidade Elétrica, unipessoal",4,0,1.6,32,9,0.388
+Hexagonal Ocean,4,0,1.6,42,28,0.388
+"FRONTROW, LDA",8,5,1.6,59,27,0.194
+Bluint,4,0,1.6,30,7,0.388
+HighGreenPower,24,1,1.6,34,11,0.065
+SEGMA – Serviços de Engenharia Gestão e Manutenção,8,0,0.8,14,3,0.098
+WENEA SERVICES SPAIN S.L.,4,0,0.8,21,4,0.195
+Morenergy,4,0,0.8,8,4,0.195
+MEO Energia - Comercialização de Energia,2,0,0.0,0,0,0.0
+Green Charge - Mobilidade Eletrica,1,0,0.0,0,0,0.0
+Silver Ridge - Asset Management,4,0,0.0,0,0,0.0
+GRCAPP,2,0,0.0,0,0,0.0
+EMEL,6,0,0.0,0,0,0.0
+Zunder,2,2,0.0,0,0,0.0
+SOLX,8,0,0.0,0,0,0.0
+Atlante Infra Portugal S.a.,2,2,0.0,0,0,0.0
+EPOCH,5,0,0.0,0,0,0.0
+"PACORP, LDA",1,0,0.0,0,0,0.0
+Atlante Infra Portugal S.a,3,2,0.0,0,0,0.0
+Auchan,3,0,0.0,0,0,0.0
+BBG Energia Unipessoal,2,0,0.0,0,0,0.0
+Atlante Portugal,8,8,0.0,0,0,0.0
+Acciona Recarga Portugal,1,0,0.0,0,0,0.0
+Goldenergy,4,2,0.0,0,0,0.0

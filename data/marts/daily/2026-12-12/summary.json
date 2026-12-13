@@ -1,0 +1,28 @@
+{
+ "window_lisbon": [
+  "2026-12-12T00:00+00:00",
+  "2026-12-13T00:00+00:00"
+ ],
+ "samples": 276,
+ "coverage_pct": 95.8,
+ "points": 19983,
+ "sites": 4528,
+ "sessions_complete": 46197,
+ "sessions_censored": 1873,
+ "kwh_per_day": 1250653,
+ "eur_per_day": 595653,
+ "kwh_per_session": 27.1,
+ "avg_minutes": 67.3,
+ "calibration_target_kwh_per_session": [
+  22,
+  25
+ ],
+ "quality": {
+  "stuck_runs_excluded_dc": 184,
+  "stuck_runs_excluded_ac": 0,
+  "long_sessions_split": 865,
+  "sessions_added_by_split": 1183,
+  "kwh_added_by_split_per_day": 46625,
+  "partial_samples_skipped": 0
+ }
+}

@@ -39,7 +39,21 @@ on GitHub Actions; workflow logs show only network-wide counts.
 | Sessions, duration, time of day, occupancy | kWh per session (vehicle mix, battery, charging curves, start/target charge) |
 | Charger power, operator, location, tariff | Revenue (tariff × modelled kWh) |
 
-Sanity check: MOBI.E press figures imply about 22–25 kWh per session across the whole network.
+**Calibration (December 2026).** MOBI.E's figures for October 2026 (about 1,042,000 sessions and over 24,000 MWh)
+give about 23 kWh per session on its network. The first model gave 26.6 kWh per session on the same points, so
+four assumptions were added, each with a physical reason and none fitted to the target:
+
+| Change | kWh per session (non-Tesla points) |
+|---|---:|
+| First model | 26.6 |
+| 3 plugged-in minutes with no energy (plugging in, authorising, unplugging) | 25.4 |
+| Sub-100 kW DC units deliver 85% of nameplate (current limit at 400 V) | 24.9 |
+| 15% of DC users drive older cars that take at most ~50 kW | 23.3 |
+| 30% of AC users drive plug-in hybrids (3.7 kW, small battery) | 22.6 |
+
+Measured on the sessions of 11–13 Dec 2026. Per point, sessions and energy are 4–14% above MOBI.E's
+October rates, once the feed's ~20,000 points are set against the ~16,400 of the MOBI.E network. This is a
+calibration, not a validation: validating it needs an operator's metered data.
 
 ## Known biases and how they are handled
 

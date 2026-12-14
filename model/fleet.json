@@ -3,24 +3,38 @@
   "dc": {
     "archetypes": {
       "compact_400v": {"battery_kwh": 52, "curve": [[0, 85], [10, 100], [50, 75], [80, 35], [90, 18], [100, 5]]},
-      "mid_400v":     {"battery_kwh": 72, "curve": [[0, 140], [10, 165], [30, 150], [50, 105], [70, 70], [80, 50], [90, 25], [100, 7]]},
-      "hpc_800v":     {"battery_kwh": 80, "curve": [[0, 200], [10, 235], [40, 210], [60, 150], [80, 75], [90, 35], [100, 10]]},
-      "tesla_like":   {"battery_kwh": 75, "curve": [[0, 200], [10, 250], [20, 230], [40, 150], [60, 100], [80, 55], [90, 30], [100, 10]]}
+      "mid_400v": {"battery_kwh": 72, "curve": [[0, 140], [10, 165], [30, 150], [50, 105], [70, 70], [80, 50], [90, 25], [100, 7]]},
+      "hpc_800v": {"battery_kwh": 80, "curve": [[0, 200], [10, 235], [40, 210], [60, 150], [80, 75], [90, 35], [100, 10]]},
+      "tesla_like": {"battery_kwh": 75, "curve": [[0, 200], [10, 250], [20, 230], [40, 150], [60, 100], [80, 55], [90, 30], [100, 10]]},
+      "older_50kw": {"battery_kwh": 40, "curve": [[0, 45], [50, 45], [70, 35], [80, 25], [90, 12], [100, 4]]}
     },
-    "mix_default": {"compact_400v": 0.30, "mid_400v": 0.30, "hpc_800v": 0.15, "tesla_like": 0.25},
-    "mix_by_site_prefix": {"TSL": {"tesla_like": 0.85, "mid_400v": 0.10, "hpc_800v": 0.05}},
+    "mix_default": {"older_50kw": 0.15, "compact_400v": 0.3, "mid_400v": 0.25, "hpc_800v": 0.12, "tesla_like": 0.18},
+    "mix_by_site_prefix": {"TSL": {"tesla_like": 0.85, "mid_400v": 0.1, "hpc_800v": 0.05}},
     "start_soc": [10, 20, 30, 40],
-    "target_soc": [75, 80, 90]
+    "target_soc": [75, 80, 90],
+    "overhead_min": 3,
+    "derate": {"below_kw": 100, "factor": 0.85},
+    "_why": {
+      "overhead_min": "plugged-in minutes with no energy: plugging in, authorising, the handshake, unplugging",
+      "derate": "a sub-100 kW unit is current-limited (about 125 A), so a 400 V car gets about 85% of the nameplate",
+      "older_50kw": "older or smaller cars that take at most about 50 kW (first-generation compacts, some vans)"
+    }
   },
   "ac": {
     "onboard_kw": {"7.4": 0.45, "11": 0.55},
     "single_phase_max_kw": 7.4,
     "battery_kwh": 60,
     "start_soc": [30, 50, 70],
-    "target_soc": [90, 100]
+    "target_soc": [90, 100],
+    "overhead_min": 3,
+    "phev": {"share": 0.3, "onboard_kw": 3.7, "battery_kwh": 14, "start_soc": [10, 30], "target_soc": [100]},
+    "_why": {
+      "overhead_min": "as DC",
+      "phev": "plug-in hybrids: about a third of Portugal's plug-in fleet (assumption), 3.7 kW single-phase, small battery"
+    }
   },
   "calibration": {
-    "_note": "Sanity check, not a fit: MOBI.E press figures imply roughly 22-25 kWh per session across the whole network (all chargers).",
+    "_note": "Calibrated, not validated. MOBI.E press figures for October 2026: about 1,042,000 sessions and over 24,000 MWh, about 23 kWh per session on the MOBI.E network. The four changes marked _why bring the model from 26.6 to 22.6 kWh per session on non-Tesla points (11-13 Dec 2026 sessions), with no parameter fitted to the target. Validation needs an operator's metered data.",
     "network_kwh_per_session": [22, 25]
   }
 }

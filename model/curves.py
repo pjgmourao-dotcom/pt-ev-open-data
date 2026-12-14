@@ -52,23 +52,36 @@ class Model:
         """Cumulative expected kWh by minute, for one charger class."""
         if mode == "DC":
             dc = self.cfg["dc"]; acc = [0.0] * (MAX_MIN + 1); wsum = 0.0
+            der = dc.get("derate", {})            # what a low-power charger really delivers (current limit)
+            ckw = kw * der.get("factor", 1.0) if kw < der.get("below_kw", 0) else kw
             for name, w in mix:
                 a = dc["archetypes"][name]
-                runs = [simulate(kw, lambda s, c=a["curve"]: interp(c, s), a["battery_kwh"], s0, s1)
-                        for s0 in dc["start_soc"] for s1 in dc["target_soc"] if s1 > s0]
+                runs = [simulate(ckw, lambda s, c=a["curve"]: interp(c, s), a["battery_kwh"], s0, s1)
+                        for s0 in a.get("start_soc", dc["start_soc"]) for s1 in a.get("target_soc", dc["target_soc"])
+                        if s1 > s0]
                 for r in runs:
                     for i, v in enumerate(r): acc[i] += w * v / len(runs)
                 wsum += w
-            return [v / wsum for v in acc]
+            return self._overhead([v / wsum for v in acc], dc)
         ac = self.cfg["ac"]; acc = [0.0] * (MAX_MIN + 1)
         cap = ac["single_phase_max_kw"] if mode == "AC1" else kw
-        for obc, w in ac["onboard_kw"].items():
-            p = min(kw, cap, float(obc) if mode != "AC1" else min(float(obc), ac["single_phase_max_kw"]))
-            runs = [simulate(p, lambda s: p, ac["battery_kwh"], s0, s1)
-                    for s0 in ac["start_soc"] for s1 in ac["target_soc"] if s1 > s0]
+        cars = [(float(obc), w * (1 - ac.get("phev", {}).get("share", 0)), ac["battery_kwh"], ac["start_soc"],
+                 ac["target_soc"]) for obc, w in ac["onboard_kw"].items()]
+        if "phev" in ac:                        # plug-in hybrids: small battery, slow single-phase charger
+            ph = ac["phev"]
+            cars.append((ph["onboard_kw"], ph["share"], ph["battery_kwh"], ph["start_soc"], ph["target_soc"]))
+        for obc, w, batt, soc0s, soc1s in cars:
+            p = min(kw, cap, obc if mode != "AC1" else min(obc, ac["single_phase_max_kw"]))
+            runs = [simulate(p, lambda s: p, batt, s0, s1) for s0 in soc0s for s1 in soc1s if s1 > s0]
             for r in runs:
                 for i, v in enumerate(r): acc[i] += w * v / len(runs)
-        return acc
+        return self._overhead(acc, ac)
+
+    @staticmethod
+    def _overhead(table, cfg):
+        """Plugged-in minutes with no energy: plugging in, authorising and the handshake, then unplugging."""
+        k = int(cfg.get("overhead_min", 0))
+        return [0.0] * k + table[:len(table) - k] if k else table
 
     def _key(self, mode, kw, site):
         kw = max(3.7, round(float(kw) / 10) * 10 if kw >= 30 else round(float(kw), 1))

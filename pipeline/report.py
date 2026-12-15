@@ -77,6 +77,40 @@ def svg_chart(hours, path):
     open(path, "w").write("\n".join(g))
 
 
+OUT_DAYS = (1, 3, 7)
+
+
+def out_streaks(index, reg, t_end):
+    """Points out of order or inoperative (code O) in every sample up to the day's end, by how long, per class.
+    Looks back up to 8 days; a streak is capped by the data that exists, so the 7-day count needs 7 days of samples."""
+    S = build.load_samples(t_end - 8 * 86400, t_end)
+    if not S:
+        return {}
+    t_last, span = S[-1][0], (S[-1][0] - S[0][0]) / 86400
+    cls = lambda p: "AC" if p["mode"] != "DC" else ("DC_150_plus" if (p.get("kw") or 0) >= 150 else "DC_under_150")
+    res = {k: {"points": 0, **{f"{d}d": 0 for d in OUT_DAYS}} for k in ("DC_150_plus", "DC_under_150", "AC")}
+    for i, key in enumerate(index):
+        p = reg.get(key)
+        if not p:
+            continue
+        since, present = None, False
+        for t, c in reversed(S):
+            x = c[i] if i < len(c) else " "
+            if x == " ":                        # not in this sample: neither breaks nor extends the streak
+                continue
+            present = True
+            if x != "O":
+                break
+            since = t
+        if not present:
+            continue
+        r = res[cls(p)]; r["points"] += 1
+        if since is not None:
+            for d in OUT_DAYS:
+                r[f"{d}d"] += (t_last - since) / 86400 >= d - 0.01   # tolerance: samples land ~45 s after the 5-min mark
+    return {"data_days": round(span, 1), **res}
+
+
 def main():
     test = "--since-first" in sys.argv
     day = dt.date.fromisoformat(build.arg("--date", (dt.datetime.now(LIS).date() - dt.timedelta(days=1)).isoformat()))
@@ -122,7 +156,7 @@ def main():
          "kwh_per_session": summ["kwh_per_session"], "mwh": round(summ["kwh_per_day"] / 1000, 1),
          "eur": summ["eur_per_day"], "charging_pct": mix_pct.get("charging"), "out_of_order_pct": mix_pct.get("out_of_order"),
          "unknown_pct": mix_pct.get("unknown"), "peak_hour": peak_h, "peak_points": peak_pts, "status_mix_pct": mix_pct,
-         "quality": summ.get("quality", {})}
+         "quality": summ.get("quality", {}), "out_of_order_streaks": out_streaks(index, reg, t1)}
     rep = os.path.join(D, "reports"); os.makedirs(rep, exist_ok=True)
     prev_p = os.path.join(rep, (day - dt.timedelta(days=1)).isoformat() + ".json")
     p = json.load(open(prev_p)) if os.path.exists(prev_p) else {}
@@ -148,8 +182,21 @@ def main():
           f"| Operator revenue (OPC tariff) | €{num(m['eur'])} | {delta(m['eur'], p.get('eur'))} |",
           f"| Out of order or inoperative | {num(m['out_of_order_pct'], 1)}% | {delta(m['out_of_order_pct'], p.get('out_of_order_pct'), 1, True)} |",
           f"| Status unknown | {num(m['unknown_pct'], 1)}% | {delta(m['unknown_pct'], p.get('unknown_pct'), 1, True)} |",
-          f"| Data coverage | {num(m['coverage_pct'], 1)}% | |", "",
-          "## Top 10 sites by energy", "",
+          f"| Data coverage | {num(m['coverage_pct'], 1)}% | |", ""]
+    st = m["out_of_order_streaks"]
+    if st:
+        L += ["## Points out of service, consecutive", "",
+              f"Out of order or inoperative in every sample up to the end of the day. Data history: {num(st['data_days'], 1)} days, "
+              "so a longer streak can't be measured yet (shown as —).", "",
+              "| Class | Points | " + " | ".join(f"≥ {d} day{'s' if d > 1 else ''}" for d in OUT_DAYS) + " |",
+              "|---|---:|" + "---:|" * len(OUT_DAYS)]
+        for k, label in (("DC_150_plus", "DC ≥ 150 kW"), ("DC_under_150", "DC < 150 kW"), ("AC", "AC")):
+            r = st[k]
+            cells = [f"{num(r[f'{d}d'])} ({100 * r[f'{d}d'] / max(1, r['points']):.1f}%)" if st["data_days"] >= d - 0.01 else "—"
+                     for d in OUT_DAYS]
+            L.append(f"| {label} | {num(r['points'])} | " + " | ".join(cells) + " |")
+        L.append("")
+    L += ["## Top 10 sites by energy", "",
           "| # | Operator | City | Points (DC) | Max kW | Sessions | Avg min | kWh | € |", "|---:|---|---|---:|---:|---:|---:|---:|---:|"]
     for i, s in enumerate(sites[:10], 1):
         L.append(f"| {i} | {short(s['operator'])} | {town(s['city'])} | {s['points']} ({s['dc_points']}) | {num(float(s['max_kw']))} | "

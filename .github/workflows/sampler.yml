@@ -20,6 +20,7 @@ jobs:
         env: {DATA_DIR: store/data}
         run: |
           end=$(( $(date +%s) + 340 * 60 ))
+          fails=0
           while [ "$(date +%s)" -lt "$end" ]; do
             for try in 1 2 3 4 5 6; do          # MOBI.E can publish late or partial: retry
               out=$(python3 code/pipeline/sample.py 2>&1) || echo "::warning::sample failed"
@@ -27,7 +28,12 @@ jobs:
               echo "$out" | grep -q "already stored\|partial feed" || break
               sleep 30
             done
-            bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)" || echo "::warning::commit failed"
+            if bash code/pipeline/commit.sh "sample $(date -u +%FT%H:%MZ)"; then fails=0; else
+              fails=$((fails + 1)); echo "::warning::commit failed ($fails in a row)"
+              # Samples that can't be pushed are lost when the run ends: stop early and fail visibly, so the
+              # next run starts from a clean clone and GitHub emails the owner.
+              [ "$fails" -ge 3 ] && { echo "::error::3 commits in a row failed; ending this run"; exit 1; }
+            fi
             # Daily jobs run from here too: GitHub's cron never fired for this repo (registry.yml/build.yml stay as manual backups)
             if [ "$(date -u +%H)" -ge 2 ] && [ ! -f "store/data/registry/$(date -u +%F).json.gz" ]; then
               python3 code/pipeline/registry.py && bash code/pipeline/commit.sh "registry $(date -u +%F)" || echo "::warning::registry failed"

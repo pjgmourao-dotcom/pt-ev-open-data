@@ -13,6 +13,18 @@ unstick() {
   rm -rf .git/rebase-merge .git/rebase-apply   # if abort couldn't clear it
 }
 { [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; } && unstick
+# Two samplers (sampler.yml and the sample.yml cron backup) can store the same 5-minute sample, so the rebase
+# meets the same file on both sides (17 Dec 2026). Keep the copy already in the store; any other conflict aborts.
+resolve() {
+  while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+    c=$(git diff --name-only --diff-filter=U)
+    [ -n "$c" ] && ! echo "$c" | grep -qv '^data/samples/' || return 1
+    echo "$c" | xargs git checkout --ours --
+    echo "$c" | xargs git add --
+    if git diff --cached --quiet; then git rebase --skip >/dev/null 2>&1 || true   # nothing of ours left in it
+    else GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 || true; fi
+  done
+}
 git add -A
 git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
 git commit -qm "$1"
@@ -20,6 +32,6 @@ b="${DATA_BRANCH:-data}"
 for i in 1 2 3 4 5; do
   git push -q origin HEAD:"$b" && exit 0
   sleep $((i * 5))
-  git pull -q --rebase origin "$b" || { echo "::warning::rebase onto $b failed; aborting it"; unstick; }
+  git pull -q --rebase origin "$b" || resolve || { echo "::warning::rebase onto $b failed; aborting it"; unstick; }
 done
 exit 1

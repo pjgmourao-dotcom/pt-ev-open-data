@@ -47,6 +47,13 @@ jobs:
               touch "/tmp/tried-$Y"   # one attempt per run per day
               bash code/pipeline/commit.sh "build + report $Y" || echo "::warning::commit failed"
             fi
+            # Weekly KPIs (definitions v1) on Fridays, for the 7 days Friday-Thursday ending yesterday, once the report is in
+            if [ "$(TZ=Europe/Lisbon date +%u)" = 5 ] && [ -f "store/data/reports/$Y.md" ] \
+               && [ ! -f "store/data/weekly/$Y.json" ] && [ ! -f "/tmp/tried-week-$Y" ]; then
+              touch "/tmp/tried-week-$Y"
+              python3 code/pipeline/weekly.py --end "$Y" >/dev/null \
+                && bash code/pipeline/commit.sh "weekly $Y" || echo "::warning::weekly failed"
+            fi
             # MOBI.E publishes at :x0/:x5 (+~4 s); fetch 45 s after the next publication
             now=$(date +%s); sleep $(( ((now - 45) / 300 + 1) * 300 + 45 - now ))
           done

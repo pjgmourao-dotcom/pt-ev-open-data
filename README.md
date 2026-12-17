@@ -13,6 +13,7 @@ Access Point.
 | 3 Build | Sessions, modelled kWh and revenue per site, hourly profile (last 7 days) | daily, after 05:00 Lisbon | `data/marts/` |
 | 4 Report | Yesterday in one page: sessions, energy, revenue, busiest hour, top sites, operators | daily, after 05:00 Lisbon | `data/reports/` |
 | 4b Dashboard extract | Small CSVs (5-min status, hourly profile, top sites, operators, daily history) for the dashboard | daily, after 05:00 Lisbon | `data/dashboard/` |
+| 4c Weekly KPIs | The fixed weekly indicators (definitions v1, below), for the Friday–Thursday week | Fridays, after the daily report | `data/weekly/` |
 | 5 Health | If no sample for 20 min: restarts the sampler and fails, so GitHub emails the owner | every 30 min | Actions tab |
 
 This repository holds the code and the method, which are open. The data the pipeline produces (sample history,
@@ -54,6 +55,30 @@ four assumptions were added, each with a physical reason and none fitted to the 
 Measured on the sessions of 11–13 Dec 2026. Per point, sessions and energy are 4–14% above MOBI.E's
 October rates, once the feed's ~20,000 points are set against the ~16,400 of the MOBI.E network. This is a
 calibration, not a validation: validating it needs an operator's metered data.
+
+## Weekly indicators (definitions v1)
+
+A weekly series for Portugal, with definitions fixed so that one week can be compared with the next. If a
+definition changes, its version goes up (v2, …) and every published figure says which version it uses.
+Code: `pipeline/weekly.py`. Week = 7 Lisbon days, Friday to Thursday. Only network totals and charger classes are
+computed, never per site or per point.
+
+| Indicator | Definition (v1) | Measured or modelled |
+|---|---|---|
+| Charger classes | AC; DC below 150 kW; DC 150 kW and above (the point's maximum power in the registry) | — |
+| Share of points charging | Share of point-samples with status *charging*, over every sample of the week, among points present in the feed. Includes plugged-in time after the car is full | Measured |
+| Time in use by class | The same share, per charger class | Measured |
+| Hourly profile | Share charging per Lisbon hour of the day, averaged over the week, network and per class | Measured |
+| Out of service | Share of point-samples *out of order* or *inoperative*; and points in that status in every sample up to the end of the week for at least 1, 3 and 7 days | Measured |
+| Status unknown | Share of point-samples with no known status | Measured |
+| Sessions per day | Mean of the daily reports over the days with at least 90% coverage; days below it are listed and left out | Measured |
+| Energy per day and per session | The same mean, from the charging-curve model | Modelled |
+| Network | Points in the registry at the start and end of the week, by class; points added and removed (these can include identifier changes in the feed) | Measured |
+| Coverage | Samples stored ÷ (7 × 288) | Measured |
+
+**Cross-checks.** The model gives about 23.3 kWh per session; MOBI.E's MOBI.Data reports 23.9 kWh per session on its
+network in November 2026. The share of points charging (about 12% in mid-December) is in line with the UVE
+Observatório's 11.1% time in use for November 2026, which counts sockets rather than points over a different month.
 
 ## Known biases and how they are handled
 
